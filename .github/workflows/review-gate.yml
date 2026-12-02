@@ -1,11 +1,11 @@
 # Managed by swarm-routing/.github tools/org-sync: edit templates/workflows/review-gate.yml there.
 name: review
 
-# A bounded wait for CodeRabbit's review (swarm-routing/.github#294): the
+# A wait for CodeRabbit's review (swarm-routing/.github#294, #507): the
 # required check `review / coderabbit` passes once CodeRabbit has reviewed the
-# PR, once it says it will not (a skipped review, a rate limit, a used-up
-# quota), for a draft, or 30 minutes after the PR opened (then with one
-# comment asking for the review). Auto-merge and the merge queue wait for it.
+# PR's head commit, for a draft, or for org-bot's PRs; a rate limit or a
+# skipped review is no pass: 30 minutes on it fails, with one comment asking
+# for the review and a re-run. Auto-merge and the merge queue wait for it.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -15,7 +15,9 @@ permissions: {}
 
 jobs:
   review:
-    uses: swarm-routing/.github/.github/workflows/reusable-review-gate.yml@826263431b7ec5bf11997150216caa10a1950584 # main@2026-12-02
+    uses: swarm-routing/.github/.github/workflows/reusable-review-gate.yml@8c7a759efc1c39c993f7ce72bc295c8744dfacd8 # main@2026-12-02
+    with:
+      require-head-review: true
     permissions:
       contents: read
       checks: read
