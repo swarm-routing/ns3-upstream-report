@@ -13,4 +13,4 @@ permissions: {}
 
 jobs:
   title:
-    uses: swarm-routing/.github/.github/workflows/reusable-pr-title.yml@125e41e005a44ec60d88b726751e9108b4c75cac # main@2026-12-02
+    uses: swarm-routing/.github/.github/workflows/reusable-pr-title.yml@6f3312bca4ef086ae27aea9e102b180c43c60d2a # main@2026-12-03
