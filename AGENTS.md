@@ -325,41 +325,42 @@ chat, not the record.
   `swarm-routing/.github` `templates/`, then org-bot's refresh PRs; never add
   such commits to an unrelated PR (swarm-routing/.github#236).
 - With a merge queue, merge by enabling auto-merge (squash); a direct merge is
-  refused (HTTP 405). Only the required checks (`gh api
-  'repos/{owner}/{repo}/rules/branches/main'`) gate a merge; a report-only
-  check (`codecov/patch`, Sonar) is triaged, not waited on. Merge an outside
-  contributor's PR only after `dco` passed on its head, and never push to it
-  (swarm-routing/.github#288; CONTRIBUTING "Merge when CI is green").
+  refused (HTTP 405). Only the required checks (`rules/branches/main`) gate
+  a merge; a report-only check (`codecov/patch`, Sonar) is triaged, not
+  waited on. Merge an outside contributor's PR only after `dco` passed on its
+  head, and never push to it (swarm-routing/.github#288; CONTRIBUTING "Merge
+  when CI is green").
 - `review / coderabbit` is required (swarm-routing/.github#294), so
   auto-merge may be enabled at once; still fix or answer every CodeRabbit
   thread before resolving it, and call a PR thread-free only after
   `pulls/N/comments` and the reviews show none. Where the gate is not
   required yet, wait with `pr_status.py gate REPO#N`
   (swarm-routing/.github#238).
-- Never add a `Signed-off-by` trailer, for the maintainer or anyone else
-  (CONTRIBUTING "Outside contributions").
+- Never add a `Signed-off-by` trailer, for the maintainer or anyone else.
 - Never delete a stale branch or ask the maintainer to: org-bot's daily
   `branch-sweep` does (swarm-routing/.github#595).
 - Releases are cut on request only, once the version's `release:vX.Y.Z`
   issues and its ladder exit criteria are done; never approve a gated publish;
   recover a failed publish with "Re-run all jobs"; read a DOI from Zenodo,
   never type it; never dispatch the site's `release-sync.yml` by hand
-  (swarm-routing/.github#571; CONTRIBUTING "Cutting a release").
+  (swarm-routing/.github#571).
 - Cite a paper by its `https://doi.org/<DOI>` link, read from its record
   (`lit-search`), or a DOI-less work by its publisher's page; never point into
   or name the private paper library.
 - Never dismiss a security alert or handle a leaked secret: both are the
   maintainer's; review `security-autofix.yml`'s PRs like any other
-  (swarm-routing/.github#629; CONTRIBUTING "Security alerts").
+  (swarm-routing/.github#629).
 - A suspected bug gets its RCAPA ticket before any investigation, pausing
-  other work: ns-3 in swarm-routing/sim-tools (`NS3-NNN`; `rcapa`,
-  `ns3-upstream`, `verification`, `ns3`), a published-library regression in
-  its repository (`<PREFIX>-NNN`; `rcapa`, `bug`). The API sets no form
-  labels: open it with swarm-routing/.github `tools/rcapa/rcapa.py open`. Log
-  each step on it (`rcapa.py log`); the doc and register row come from it.
-  Workarounds link the ID; upstream reports go only through
+  other work: ns-3 in swarm-routing/sim-tools, a published-library
+  regression in its repository. Open it with swarm-routing/.github
+  `tools/rcapa/rcapa.py open` (the API sets no form labels), log each step
+  (`rcapa.py log`). Workarounds link the ID; upstream reports go only through
   swarm-routing/ns3-upstream-report; `git tag --contains` decides, never
   memory (CONTRIBUTING "RCAPA"; swarm-routing/.github#952).
+- Coordination (swarm-routing/.github#1140): no tags (the maintainer
+  dispatches `campaign-tag.yml`), no REST `git/refs` write (use `git
+  push`); say "needs <repo>" first; reply to `@parent`; tick boxes, then
+  close; a post-merge review: a normal "do not merge" PR.
 <!-- org-sync:end agent-defaults -->
 
 ## Where to look
