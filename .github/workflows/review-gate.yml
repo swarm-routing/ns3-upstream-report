@@ -15,7 +15,7 @@ permissions: {}
 
 jobs:
   review:
-    uses: swarm-routing/.github/.github/workflows/reusable-review-gate.yml@b519fbe2404b48879de89bc00d93f93feefee16c # main@2026-12-03
+    uses: swarm-routing/.github/.github/workflows/reusable-review-gate.yml@8eeb7ab5244d565fbaddbbad51a0b6b96b17f302 # main@2026-12-05
     with:
       require-head-review: true
     permissions:
