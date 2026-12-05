@@ -110,7 +110,8 @@ Org-wide (1–9), then this repo's own.
    canonical `##CONFIG##`, `##RUN##`, `##BENCH##`, `##DIAG##` lines. A
    comparator arm (a protocol we did not design) counts only after its three
    gates: a fidelity sheet from its paper, the per-PR delivery smoke, and an
-   anchor reproducing the paper's own trend.
+   anchor reproducing the paper's own trend. Non-paper mechanisms ship
+   default-off (CONTRIBUTING invariant 9).
 7. **Keep bounded structures bounded** (visited paths, dedup histories, queues
    carry a configured cap).
 8. **CI hygiene.** Actions pinned by full commit SHA with a `# vX.Y.Z` comment;
