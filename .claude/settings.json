@@ -9,5 +9,25 @@
   },
   "enabledPlugins": {
     "swarm-routing@swarm-routing": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(make check)",
+      "Bash(make pre-push:*)"
+    ],
+    "deny": [
+      "Bash(git push*--force*)",
+      "Bash(git push* -f)",
+      "Bash(git push* -f *)",
+      "Bash(git push*--delete*)",
+      "Bash(git push* -d)",
+      "Bash(git push* -d *)",
+      "Bash(git push* +*)",
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge*--admin*)",
+      "Bash(gh release create:*)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)"
+    ]
   }
 }

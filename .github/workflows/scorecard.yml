@@ -27,4 +27,4 @@ jobs:
       id-token: write
       contents: read
       actions: read
-    uses: swarm-routing/.github/.github/workflows/reusable-scorecard.yml@8eeb7ab5244d565fbaddbbad51a0b6b96b17f302 # main@2026-12-05
+    uses: swarm-routing/.github/.github/workflows/reusable-scorecard.yml@01ca90d7cb417b3a5806859f11ad54c5f6391024 # main@2026-12-06
