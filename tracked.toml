@@ -91,3 +91,25 @@ modules = "core;network;internet;csma;aodv"
 files = { "scratch/aodv-lifetime-overflow.cc" = "https://raw.githubusercontent.com/swarm-routing/sim-tools/1b36c739e0374295fc961772c044ecf90fb1b619/ns3/patches/NS3-005/aodv-lifetime-overflow.cc" }
 run = "./ns3 configure -d debug --enable-sanitizers --disable-werror --enable-modules='core;network;internet;csma;aodv' && ./ns3 build scratch/aodv-lifetime-overflow && ./ns3 run --no-build scratch/aodv-lifetime-overflow"
 expect = "output signed integer overflow: 9223372036854775807"
+
+[[item]]
+id = "NS3-008"
+title = "internet: SendIcmpNoRoute errors cost reactive MANET routing a route discovery each"
+state = "draft"
+rcapa = "swarm-routing/sim-tools#510"
+draft = ["swarm-routing/sim-tools#510"]
+workarounds = ["swarm-routing/sim-tools#511"]
+
+# P1 verify: the reproducer of swarm-routing/sim-tools#510 (100-node near-static MANET, stock AODV, 300 s) on master
+# with nsnam/ns-3-dev!3101 applied first (sim-tools' NS3-001 patch; stock 3.49 livelocks, NS3-001; on a master that
+# has !3101 the patch reports already-fixed). `expect` is a substring, so `run` checks the counts itself: it
+# reproduces when nodes originate ICMP Destination Unreachable errors (icmpUnreach > 0; ns-3.48 prints 0) and the
+# run did not livelock (livelock=0). Seed 1, 3.49 + !3101, optimized: icmpUnreach=2999, 4-7 min; verify builds
+# the default profile, hence the 30 min timeout.
+# Both pins are swarm-routing/sim-tools#511's merge commit on main.
+[item.reproduce]
+modules = "core;network;internet;wifi;mobility;propagation;aodv"
+setup = "git clone -q --filter=blob:none https://github.com/swarm-routing/sim-tools /tmp/sim-tools && git -C /tmp/sim-tools checkout -q 1e6cbc82c5d774401e5fc56c9b1eea27fcccea03 && /tmp/sim-tools/ns3/patches/apply.sh . NS3-001"
+files = { "scratch/aodv-icmp-flood.cc" = "https://raw.githubusercontent.com/swarm-routing/sim-tools/1e6cbc82c5d774401e5fc56c9b1eea27fcccea03/docs/ns3-rcapa/aodv-icmp-flood.cc" }
+run = '''out=$(timeout 1800 ./ns3 run --no-build 'scratch/aodv-icmp-flood --RngRun=1' 2>&1); echo "$out"; grep -Eq 'icmpUnreach=[1-9][0-9]* livelock=0' <<<"$out" && echo 'VERDICT reproduced' '''
+expect = "output VERDICT reproduced"
