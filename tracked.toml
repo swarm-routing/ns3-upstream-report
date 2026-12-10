@@ -99,6 +99,17 @@ state = "draft"
 rcapa = "swarm-routing/sim-tools#510"
 draft = ["swarm-routing/sim-tools#510"]
 workarounds = ["swarm-routing/sim-tools#511"]
-# No [item.reproduce] yet: the only reproduction is sim-tools' routing-compare (100 nodes, 900 s, two seeds),
-# not a standalone P1 reproducer, so P1 verify records no evidence and send refuses the report
-# ("no P1 verify evidence from the last 7 days") until one is added here by a reviewed pull request.
+
+# P1 verify: the reproducer of swarm-routing/sim-tools#510 (100-node near-static MANET, stock AODV, 300 s) on master
+# with nsnam/ns-3-dev!3101 applied first (sim-tools' NS3-001 patch; stock 3.49 livelocks, NS3-001; on a master that
+# has !3101 the patch reports already-fixed). `expect` is a substring, so `run` checks the counts itself: it
+# reproduces when nodes originate ICMP Destination Unreachable errors (icmpUnreach > 0; ns-3.48 prints 0) and the
+# run did not livelock (livelock=0). Seed 1, 3.49 + !3101, optimized: icmpUnreach=2999, 4-7 min; verify builds
+# the default profile, hence the 30 min timeout.
+# TODO: both pins are swarm-routing/sim-tools#511's branch commit; move them to its merge commit when it merges.
+[item.reproduce]
+modules = "core;network;internet;wifi;mobility;propagation;aodv"
+setup = "git clone -q --filter=blob:none https://github.com/swarm-routing/sim-tools /tmp/sim-tools && git -C /tmp/sim-tools checkout -q 410f3d36cb83cdbc9a2226bffadf708c966a0ef5 && /tmp/sim-tools/ns3/patches/apply.sh . NS3-001"
+files = { "scratch/aodv-icmp-flood.cc" = "https://raw.githubusercontent.com/swarm-routing/sim-tools/410f3d36cb83cdbc9a2226bffadf708c966a0ef5/docs/ns3-rcapa/aodv-icmp-flood.cc" }
+run = '''out=$(timeout 1800 ./ns3 run --no-build 'scratch/aodv-icmp-flood --RngRun=1' 2>&1); echo "$out"; grep -Eq 'icmpUnreach=[1-9][0-9]* livelock=0' <<<"$out" && echo 'VERDICT reproduced' '''
+expect = "output VERDICT reproduced"
