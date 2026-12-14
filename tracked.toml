@@ -94,7 +94,7 @@ expect = "output signed integer overflow: 9223372036854775807"
 
 [[item]]
 id = "NS3-008"
-title = "internet: SendIcmpNoRoute errors cost reactive MANET routing a route discovery each"
+title = "internet: SendIcmpNoRoute errors can cost reactive MANET routing route discoveries"
 state = "draft"
 rcapa = "swarm-routing/sim-tools#510"
 draft = ["swarm-routing/sim-tools#510"]
