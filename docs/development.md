@@ -10,8 +10,8 @@ proven byte-identical to it.
 
 ## Prerequisites
 
-Go at the version `go.mod`'s `toolchain` line names (go1.27.4; with an older
-Go, `GOTOOLCHAIN=go1.27.4` downloads it), `make`, and
+Go at the version `go.mod`'s `toolchain` line names (go1.27.5; with an older
+Go, `GOTOOLCHAIN=go1.27.5` downloads it), `make`, and
 [actionlint](https://github.com/rhysd/actionlint) 1.7.12 for the workflows
 (`go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12`, or its
 release binary, as `ci.yml` downloads it). Docker is not needed.
