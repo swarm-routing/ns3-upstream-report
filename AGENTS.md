@@ -18,7 +18,7 @@ swarm-routing/ns3-tools.
 
 ```
 cmd/upstream/                the tool, one binary: validate, lint, read, plan, send, verify-matrix, verify, verify-record,
-                             lifecycle, maintain, rotate (go.mod: toolchain go1.27.4) — MIT OR GPL-2.0-only
+                             lifecycle, maintain, rotate (go.mod: toolchain go1.27.5) — MIT OR GPL-2.0-only
 internal/                    its packages: register (tracked.toml), bridge (markers, text rules, plan; no GitLab), gitlab (the
                              reader: GET only), gitlabwrite (the only GitLab writer, imported by send, maintain, rotate only),
                              github, mirror (P2), send (P3/P4), record (tracked.toml after P3), verify (P1), lifecycle (P6), maintain (P5), rotate (P7), py
@@ -48,7 +48,7 @@ docs/adr/0003-…              the bridge is Go: the port, the single token and 
 make help    # the org's standard target names: build, test, lint, format, check, clean, shell, ci
 make check   # everything CI gates on: gofmt, vet, the Go tests, licence headers, org-sync
 go test ./...                                   # fixtures + fake GitHub + fake GitLab: no token, no network
-go build -o upstream ./cmd/upstream             # GOTOOLCHAIN=go1.27.4 if your Go is older (go.mod's toolchain)
+go build -o upstream ./cmd/upstream             # GOTOOLCHAIN=go1.27.5 if your Go is older (go.mod's toolchain)
 ./upstream validate                             # tracked.toml
 ./upstream lint                                 # reports/, replies/: the outbound guards, as CI
 env -u GITHUB_TOKEN -u GITLAB_TOKEN ./upstream read --dry-run   # live GitLab, public pages; prints the GitHub writes it would make
