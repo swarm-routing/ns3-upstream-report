@@ -1,0 +1,97 @@
+# Copyright (c) 2026 Daniel Joppi (https://github.com/swarm-routing)
+# SPDX-License-Identifier: MIT OR GPL-2.0-only
+name: OMNeT++/INET bug (RCAPA)
+description: A defect in upstream OMNeT++ or INET (the simulator or its model framework, not our code), or an investigation of one, always gets an RCAPA. Root cause analysis + corrective and preventive actions (CONTRIBUTING.md, "OMNeT++ and INET bugs (RCAPA)"). An ns-3 bug uses "ns-3 bug (RCAPA)"; a regression in a release of our own code uses "Regression in a release (RCAPA)".
+title: "[rcapa] OMNET-NNN "
+labels: ["rcapa", "verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        File this in **swarm-routing/sim-tools**, which keeps the register: `docs/omnet-bugs.md` (the index) and one RCAPA per bug in `docs/omnet-rcapa/omnet-rcapa-<short-description>.md`.
+        Replace `NNN` in the title with the next free `OMNET-NNN` ID: one past the highest of the index and of every `[rcapa] OMNET-NNN` issue title in sim-tools, closed ones included (a ticket comes before its index row; `rcapa.py open ... auto --kind omnet` counts both). Once this issue exists, check that no other `[rcapa] OMNET-NNN` issue has the same ID; if one was filed first, retitle this one with the next free ID before logging any work on it (`rcapa.py log` finds the older ticket). Every workaround in any repository (a known-failure entry, an OMNeT++ or INET version pin, a refused arm) links this ID.
+        Upstream reports (OMNeT++'s or INET's tracker) are filed by the maintainer, under their own account; this issue holds the ready-to-file text.
+        Add `priority:*` and `model:*` labels as for any other issue (an RCAPA is root cause work: usually `model:opus-5.5`).
+  - type: input
+    id: versions
+    attributes:
+      label: OMNeT++/INET versions
+      description: Every release seen to fail, and the last one seen to pass, e.g. "OMNeT++ 6.1 and INET 4.5 fail, INET 4.4 passes; INET master at <commit> fails".
+    validations:
+      required: true
+  - type: input
+    id: modules
+    attributes:
+      label: OMNeT++/INET modules
+      description: The upstream modules involved, e.g. OMNeT++ `cSimulation`, INET `inet.networklayer.ipv4` (Ipv4).
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: >
+        Where we met it (repository, workflow, campaign, arm) and why it matters to us (a
+        refused arm, invalidated numbers, a red image pipeline).
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Symptom
+      description: What goes wrong, observed, without the cause (a hang, a crash with its message, wrong `##RUN##` numbers, a failing suite).
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Reproducer
+      description: Enough to rerun it with no chat history.
+      value: |
+        - Command:
+        - Image (OMNeT++/INET image tag and digest, once one exists):
+        - Seed / run:
+        - Expected:
+        - Actual:
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: CI job links, logs, `##RUN##`/`##DIAG##` lines, upstream source lines as `file:line` at a named commit.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround in our repos
+      description: Every place that works around it (repository, file, PR), or "none yet".
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What this RCAPA covers (the bug, the investigation, the corrective actions in our repos) and what it does not.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] RCAPA doc in swarm-routing/sim-tools `docs/omnet-rcapa/omnet-rcapa-<short-description>.md`
+        - [ ] Index row in swarm-routing/sim-tools `docs/omnet-bugs.md`
+        - [ ] 5 whys, each cited (an upstream source line, a log, a run)
+        - [ ] Reproducer verified on the pinned OMNeT++ and INET releases and on their `master` (commits recorded)
+        - [ ] Corrective and preventive actions linked (issues or PRs, cross-repo form `swarm-routing/<repo>#N`)
+        - [ ] Upstream report filed by the maintainer under their own account (no route is decided yet), or the decision not to recorded here
+    validations:
+      required: true
+  - type: textarea
+    id: depends
+    attributes:
+      label: Depends on
+      description: Cross-repo form `swarm-routing/<repo>#N`.
+  - type: textarea
+    id: refs
+    attributes:
+      label: References
+      description: Related issues and PRs in every repository, the upstream issue or merge request if one exists.
