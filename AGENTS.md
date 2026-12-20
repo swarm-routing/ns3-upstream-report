@@ -358,10 +358,10 @@ chat, not the record.
   (`rcapa.py log`). Workarounds link the ID; upstream reports go only through
   swarm-routing/ns3-upstream-report; `git tag --contains` decides, never
   memory (CONTRIBUTING "RCAPA"; swarm-routing/.github#952).
-- Coordination (swarm-routing/.github#1140): no tags (the maintainer
-  dispatches `campaign-tag.yml`), no REST `git/refs` write (use `git
-  push`); say "needs <repo>" first; reply to `@parent`; tick boxes, then
-  close; a post-merge review: a normal "do not merge" PR.
+- Coordination (swarm-routing/.github#1140): tags by `campaign-tag.yml`
+  (maintainer; orchestrator: reviewed frozen plans), no REST `git/refs`
+  write (use `git push`); say "needs <repo>" first; reply to `@parent`;
+  tick boxes, then close; a post-merge review: a normal "do not merge" PR.
 <!-- org-sync:end agent-defaults -->
 
 ## Where to look
