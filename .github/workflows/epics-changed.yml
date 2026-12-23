@@ -48,7 +48,7 @@ jobs:
     permissions: {}
     steps:
       - name: Harden the runner (audit egress)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         timeout-minutes: 2
         with:
           egress-policy: audit
@@ -56,7 +56,7 @@ jobs:
         id: bot
         continue-on-error: true
         timeout-minutes: 2
-        uses: swarm-routing/.github/.github/actions/bot-token@12badaf0679b2fde843d66168cd37c40db22350c # main@2026-12-20
+        uses: swarm-routing/.github/.github/actions/bot-token@a7f7daa208abd98ad089726a3713ccd6b99a3ddf # main@2026-12-23
         with:
           app-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}

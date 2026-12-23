@@ -59,7 +59,7 @@ jobs:
           "$RUNNER_TEMP/actionlint" .github/workflows/*.yml
 
   go:
-    uses: swarm-routing/.github/.github/workflows/reusable-go-ci.yml@12badaf0679b2fde843d66168cd37c40db22350c # main@2026-12-20
+    uses: swarm-routing/.github/.github/workflows/reusable-go-ci.yml@a7f7daa208abd98ad089726a3713ccd6b99a3ddf # main@2026-12-23
 
   codecov:
     needs: go
@@ -67,7 +67,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: swarm-routing/.github/.github/workflows/reusable-codecov.yml@12badaf0679b2fde843d66168cd37c40db22350c # main@2026-12-20
+    uses: swarm-routing/.github/.github/workflows/reusable-codecov.yml@a7f7daa208abd98ad089726a3713ccd6b99a3ddf # main@2026-12-23
     with:
       artifact: go-coverage
       flags: go
@@ -89,7 +89,7 @@ jobs:
         with:
           egress-policy: audit
       # a docs-only change skips the steps below; the check still reports (swarm-routing/.github#581)
-      - uses: swarm-routing/.github/.github/actions/changes@12badaf0679b2fde843d66168cd37c40db22350c # main@2026-12-20
+      - uses: swarm-routing/.github/.github/actions/changes@a7f7daa208abd98ad089726a3713ccd6b99a3ddf # main@2026-12-23
         id: changes
         timeout-minutes: 2
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
