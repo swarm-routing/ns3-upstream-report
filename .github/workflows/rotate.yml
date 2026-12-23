@@ -46,7 +46,7 @@ jobs:
         timeout-minutes: 5
       # the App's token only (no personal fallback): it stores the environment secrets
       - id: app
-        uses: swarm-routing/.github/.github/actions/bot-token@a7f7daa208abd98ad089726a3713ccd6b99a3ddf # main@2026-12-23
+        uses: swarm-routing/.github/.github/actions/bot-token@53b34fae4d2a278597b85bcd8e8c1a1357dc7a09 # main@2026-12-23
         with:
           app-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
