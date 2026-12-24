@@ -33,7 +33,7 @@ jobs:
         id: bot
         continue-on-error: true
         timeout-minutes: 2
-        uses: swarm-routing/.github/.github/actions/bot-token@ed6c009247997bdfc5f94b115a9c249728889604 # main@2026-12-24
+        uses: swarm-routing/.github/.github/actions/bot-token@78cea3fcb397b948742e8f94f13ef1edbc144577 # main@2026-12-24
         with:
           app-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
