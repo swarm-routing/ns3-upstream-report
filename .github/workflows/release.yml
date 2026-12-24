@@ -51,7 +51,7 @@ jobs:
     if: "${{ github.event_name != 'push' || contains(toJSON(github.event.commits.*.message), 'chore(release): bump version ') }}"
 # org-sync:end release-gate
     permissions: { contents: write, pull-requests: write, id-token: write, attestations: write }
-    uses: swarm-routing/.github/.github/workflows/reusable-release.yml@a3d63d47e1e8fc38d2435711cf9dcc4e9c451be6 # main@2026-12-23
+    uses: swarm-routing/.github/.github/workflows/reusable-release.yml@ed6c009247997bdfc5f94b115a9c249728889604 # main@2026-12-24
     with:
       mode: ${{ inputs.mode }}   # empty on push: release
       increment: ${{ inputs.increment != 'auto' && inputs.increment || '' }}   # '' for auto and on push
