@@ -46,7 +46,7 @@ jobs:
         uses: ./.github/actions/upstream
         timeout-minutes: 5
       - id: bot
-        uses: swarm-routing/.github/.github/actions/bot-token@f28e0cfaaf40d9f1270ad26055d0cc86d42fed44 # main@2026-12-26
+        uses: swarm-routing/.github/.github/actions/bot-token@644124bbcccb9dace75ca1d1188a1a603ce00495 # main@2026-12-26
         with:
           app-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
