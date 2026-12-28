@@ -22,7 +22,13 @@ reviews:
     auto_incremental_review: false
     ignore_usernames:
       - "dependabot[bot]"
+  # CodeRabbit skips lock files by default, but here they are the org's pins and
+  # the review gate needs a review of a PR that changes only one
+  # (swarm-routing/.github#1453). Exactly its default pattern, without the "!",
+  # lifts that exclusion; any other include pattern would limit every review to
+  # the files it matches.
   path_filters:
+    - "**/*.lock"
     - "!**/*.pdf"
   path_instructions:
     - path: "**/*"
