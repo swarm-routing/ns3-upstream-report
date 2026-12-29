@@ -13,4 +13,4 @@ permissions:
 
 jobs:
   dco:
-    uses: swarm-routing/.github/.github/workflows/reusable-dco.yml@ce4e26404fb39608c51fa7db4e753c7478958c49 # main@2026-12-28
+    uses: swarm-routing/.github/.github/workflows/reusable-dco.yml@37425f65e764e8712ddd7a0efe25d15fa21bc12f # main@2026-12-28
