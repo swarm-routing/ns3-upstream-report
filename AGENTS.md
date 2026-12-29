@@ -332,10 +332,10 @@ chat, not the record.
   head, and never push to it (swarm-routing/.github#288; CONTRIBUTING "Merge
   when CI is green").
 - `review / coderabbit` is required (swarm-routing/.github#294), so
-  auto-merge may be enabled at once; still fix or answer every CodeRabbit
-  thread before resolving it, and call a PR thread-free only after
-  `pulls/N/comments` and the reviews show none. Where the gate is not
-  required yet, wait with `pr_status.py gate REPO#N`
+  auto-merge may go on at once (outsiders: after `dco`); verify, fix or
+  answer each thread, then resolve (CONTRIBUTING "AI review
+  findings"). Thread-free: `pulls/N/comments` and the reviews show none.
+  Where not required, wait with `pr_status.py gate REPO#N`
   (swarm-routing/.github#238).
 - Never add a `Signed-off-by` trailer, for the maintainer or anyone else.
 - Never delete a stale branch or ask the maintainer to: org-bot's daily
