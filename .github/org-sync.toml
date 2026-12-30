@@ -66,6 +66,11 @@ homepage = "https://swarm-routing.github.io/projects/ns3-upstream-report/"
 topics = ["ns-3", "gitlab", "issue-tracking", "automation", "swarm-intelligence"]
 ruleset = "tooling"
 required_checks = ["go / go", "workflows", "headers / licence", "check / org-sync", "title / title", "review / coderabbit"]
+# Run on main but gate nothing: reports (Scorecard, CodeQL, Sonar, Codecov), CodeRabbit's own
+# check run (review / coderabbit gates), the Sonar job, and the scheduled jobs of the pipeline to
+# ns-3's GitLab (swarm-routing/.github#177).
+# The release, label and dispatched jobs run on main's head too when they are started.
+optional_checks = ["analysis / Scorecard analysis", "Analyze (*)", "autofix / *", "codecov / upload", "codecov/patch", "CodeRabbit", "labels / *", "lifecycle", "maintain", "matrix", "notify", "plan", "read", "record", "release / *", "rotate", "send", "sonar", "SonarCloud Code Analysis", "verify (*)"]
 # Merge through a merge queue (swarm-routing/.github#130); every workflow behind a required
 # check also runs on merge_group.
 merge_queue = true
