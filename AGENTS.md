@@ -332,8 +332,8 @@ chat, not the record.
   head, and never push to it (swarm-routing/.github#288; CONTRIBUTING "Merge
   when CI is green").
 - `review / coderabbit` is required (swarm-routing/.github#294), so
-  auto-merge may go on at once (outsiders: after `dco`); verify, fix or
-  answer each thread, then resolve (CONTRIBUTING "AI review
+  auto-merge may go on (outsiders: after `dco`); verify each thread, then
+  fix or answer it, then resolve (CONTRIBUTING "AI review
   findings"). Thread-free: `pulls/N/comments` and the reviews show none.
   Where not required, wait with `pr_status.py gate REPO#N`
   (swarm-routing/.github#238).
